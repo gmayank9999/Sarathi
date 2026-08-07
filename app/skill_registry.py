@@ -165,8 +165,8 @@ def log_run(run: SkillRun) -> None:
 def get_dashboard_stats() -> DashboardStats:
     db = get_db()
 
-    skills_resp = db.table("browser_skills").select("id", count="exact").execute()
-    skills_learned = skills_resp.count or 0
+    skills_resp = db.table("browser_skills").select("id").execute()
+    skills_learned = len(skills_resp.data or [])
 
     runs_resp = db.table("skill_runs").select("mode, status, duration_ms").execute()
     runs = runs_resp.data or []
