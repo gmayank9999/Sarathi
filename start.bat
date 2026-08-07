@@ -9,6 +9,7 @@ echo.
 REM Kill anything on our ports first
 for /f "tokens=5" %%a in ('netstat -aon ^| find ":8080" ^| find "LISTENING"') do taskkill /F /PID %%a 2>nul
 for /f "tokens=5" %%a in ('netstat -aon ^| find ":8000" ^| find "LISTENING"') do taskkill /F /PID %%a 2>nul
+taskkill /F /IM uvicorn.exe /T 2>nul
 
 echo [1/3] Starting sandbox site (EduPortal) on http://localhost:8080 ...
 start "Sarathi Sandbox" cmd /k "python sandbox_site\server.py"
