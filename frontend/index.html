@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sarathi — Teach once. Replay forever.</title>
+  <meta name="description" content="Sarathi is a browser agent that learns website navigation once and replays it instantly, with self-healing when sites change.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ====== HEADER ====== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🪄</div>
+        <div>
+          <span class="brand-name">Sarathi</span>
+          <span class="brand-tag">Browser Skills Agent</span>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="pill pill-track">Personal Operator Track</span>
+        <span class="pill pill-event">Browser-use Hackathon</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== DASHBOARD STRIP ====== -->
+  <section class="dashboard-strip" id="dashboard-strip">
+    <div class="stat-card">
+      <div class="stat-value" id="stat-skills">—</div>
+      <div class="stat-label">Browser Skills Learned</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="stat-replays">—</div>
+      <div class="stat-label">Fast Replays Run</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="stat-repairs">—</div>
+      <div class="stat-label">Self-Repairs Triggered</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="stat-speed">—</div>
+      <div class="stat-label">Avg Replay Speed</div>
+    </div>
+  </section>
+
+  <!-- ====== MAIN CONTENT ====== -->
+  <main class="main-grid">
+
+    <!-- LEFT: Command Input + Skills List -->
+    <div class="left-col">
+
+      <!-- Tagline -->
+      <div class="tagline-block">
+        <h1 class="tagline">Teach once.<br>Replay forever.<br><span class="gradient-text">Repair automatically.</span></h1>
+        <p class="tagline-sub">
+          Say or type a command. Sarathi learns your website's navigation once,
+          then replays it instantly — zero LLM cost on every future visit.
+        </p>
+      </div>
+
+      <!-- Command Input -->
+      <div class="input-card" id="input-card">
+        <div class="input-label">What would you like to do?</div>
+        <div class="input-row">
+          <input
+            type="text"
+            id="command-input"
+            class="command-input"
+            placeholder="e.g. Show my attendance, Pay my bill..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="mic-btn" class="mic-btn" title="Voice input" onclick="toggleVoice()">
+            🎤
+          </button>
+          <button id="send-btn" class="send-btn" onclick="sendCommand()">
+            Run
+          </button>
+        </div>
+        <div class="quick-cmds">
+          <span class="qc-label">Try:</span>
+          <button class="qc-btn" onclick="setCmd('Show my attendance')">📊 Attendance</button>
+          <button class="qc-btn" onclick="setCmd('Check my bill amount')">💳 Bill</button>
+          <button class="qc-btn" onclick="setCmd('Pay my electricity bill')">⚡ Pay</button>
+          <button class="qc-btn" onclick="setCmd('Show my profile')">👤 Profile</button>
+        </div>
+        <div id="voice-status" class="voice-status" style="display:none">
+          <span class="pulse-dot"></span> Listening...
+        </div>
+      </div>
+
+      <!-- Known Browser Skills -->
+      <div class="skills-card" id="skills-card">
+        <div class="skills-header">
+          <span>📚 Known Browser Skills</span>
+          <button class="refresh-btn" onclick="loadSkills()" title="Refresh">↻</button>
+        </div>
+        <div id="skills-list" class="skills-list">
+          <div class="skills-empty">No Browser Skills learned yet. Run a command to start.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: Live Transcript Panel -->
+    <div class="right-col">
+      <div class="transcript-card">
+        <div class="transcript-header">
+          <span class="transcript-title">⚡ Live Activity Log</span>
+          <div class="transcript-controls">
+            <span id="run-badge" class="run-badge" style="display:none">Running...</span>
+            <button onclick="clearLog()" class="clear-btn">Clear</button>
+          </div>
+        </div>
+        <div id="transcript" class="transcript-body">
+          <div class="transcript-welcome">
+            <div class="welcome-icon">🤖</div>
+            <div>
+              <strong>Sarathi is ready.</strong><br>
+              <span style="color:var(--muted);">Type a command above and watch the agent work in real time.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ====== CONFIRMATION MODAL ====== -->
+  <div id="confirm-overlay" class="confirm-overlay" style="display:none">
+    <div class="confirm-modal">
+      <div class="confirm-icon">⚠️</div>
+      <h2 class="confirm-title">Confirmation Required</h2>
+      <div id="confirm-prompt" class="confirm-prompt"></div>
+      <div class="confirm-actions">
+        <button id="confirm-no" class="btn-cancel" onclick="respondConfirm(false)">
+          ✗ Cancel
+        </button>
+        <button id="confirm-yes" class="btn-confirm" onclick="respondConfirm(true)">
+          ✓ Yes, Proceed
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
