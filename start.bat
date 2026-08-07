@@ -15,7 +15,7 @@ start "Sarathi Sandbox" cmd /k "python sandbox_site\server.py"
 timeout /t 2 /nobreak >nul
 
 echo [2/3] Starting Sarathi backend on http://localhost:8000 ...
-start "Sarathi Backend" cmd /k "call venv\Scripts\activate && uvicorn app.main:app --reload --port 8000 --host 0.0.0.0"
+start "Sarathi Backend" cmd /k "call venv\Scripts\activate && python run_backend.py"
 timeout /t 3 /nobreak >nul
 
 echo [3/3] Opening frontend in browser...
