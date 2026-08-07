@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPortal — Profile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">EduPortal</div>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="attendance.html" id="nav-attendance">Attendance</a>
+      <a href="bills.html" id="nav-bills">Bills</a>
+      <a href="profile.html" id="nav-profile" class="active">Profile</a>
+      <a href="index.html" onclick="sessionStorage.clear()" style="color:var(--danger)">Logout</a>
+    </nav>
+  </nav>
+
+  <div class="container">
+    <h1 style="font-size:1.3rem; font-weight:600; margin-bottom:1.5rem;">My Profile</h1>
+
+    <div class="card" id="profile-card">
+      <h2>Personal Details</h2>
+      <table>
+        <tbody>
+          <tr><td style="color:var(--muted); width:180px;">Full Name</td><td id="profile-name">Mayank Sharma</td></tr>
+          <tr><td style="color:var(--muted);">Roll Number</td><td id="profile-roll">2022CS001</td></tr>
+          <tr><td style="color:var(--muted);">Programme</td><td>B.Tech — Computer Science</td></tr>
+          <tr><td style="color:var(--muted);">Semester</td><td>5th Semester (2026)</td></tr>
+          <tr><td style="color:var(--muted);">Email</td><td id="profile-email">2022cs001@college.edu</td></tr>
+          <tr><td style="color:var(--muted);">Phone</td><td>+91 98765 43210</td></tr>
+          <tr><td style="color:var(--muted);">Hostel</td><td>Block C, Room 304</td></tr>
+          <tr><td style="color:var(--muted);">Current CGPA</td><td id="profile-cgpa">8.4</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    if (!sessionStorage.getItem('sarathi_user')) window.location.href = 'index.html';
+  </script>
+</body>
+</html>

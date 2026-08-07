@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPortal — Login</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+    }
+    .login-box .brand {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .login-box .brand h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary-light);
+    }
+    .login-box .brand p {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-top: 0.3rem;
+    }
+    #error-msg {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="brand">
+        <h1>EduPortal</h1>
+        <p>Student Information System</p>
+      </div>
+
+      <form id="login-form" onsubmit="doLogin(event)">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter your username"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button type="submit" id="login-button" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:0.5rem;">
+          Sign In
+        </button>
+
+        <div id="error-msg" class="alert alert-danger">
+          Invalid credentials. Try: student / demo123
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function doLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      // Any non-empty values work — this is a demo portal
+      if (user.trim() && pass.trim()) {
+        // Store session
+        sessionStorage.setItem('sarathi_user', user);
+        window.location.href = 'dashboard.html';
+      } else {
+        document.getElementById('error-msg').style.display = 'block';
+      }
+    }
+
+    // Auto-fill if already logged in
+    if (sessionStorage.getItem('sarathi_user')) {
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+</body>
+</html>

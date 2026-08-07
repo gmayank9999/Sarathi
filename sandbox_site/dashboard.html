@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPortal — Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">EduPortal</div>
+    <nav>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="attendance.html" id="nav-attendance">Attendance</a>
+      <a href="bills.html" id="nav-bills">Bills</a>
+      <a href="profile.html" id="nav-profile">Profile</a>
+      <a href="index.html" onclick="logout()" id="nav-logout" style="color:var(--danger)">Logout</a>
+    </nav>
+  </nav>
+
+  <div class="container">
+    <div style="margin-bottom:1.5rem">
+      <h1 style="font-size:1.4rem; font-weight:600;">Welcome back, <span id="username-display">Student</span></h1>
+      <p style="color:var(--muted); font-size:0.9rem; margin-top:0.3rem;">Semester 5 · B.Tech Computer Science</p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="value">76%</div>
+        <div class="label">Attendance</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">8.4</div>
+        <div class="label">Current CGPA</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">₹1,843</div>
+        <div class="label">Dues</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">3</div>
+        <div class="label">Pending Assignments</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Quick Links</h2>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="attendance.html" id="nav-attendance" style="text-decoration:none;">
+          <button class="btn btn-primary">📊 View Attendance</button>
+        </a>
+        <a href="bills.html" id="btn-bills" style="text-decoration:none;">
+          <button class="btn btn-primary">💳 Pay Bills</button>
+        </a>
+        <a href="profile.html" style="text-decoration:none;">
+          <button class="btn btn-primary">👤 My Profile</button>
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Recent Activity</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Event</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>01 Aug 2026</td>
+            <td>Semester 5 Result Published</td>
+            <td><span class="badge badge-green">Available</span></td>
+          </tr>
+          <tr>
+            <td>28 Jul 2026</td>
+            <td>Electricity Bill Generated</td>
+            <td><span class="badge badge-yellow">Pending</span></td>
+          </tr>
+          <tr>
+            <td>25 Jul 2026</td>
+            <td>Attendance Updated</td>
+            <td><span class="badge badge-green">Done</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const user = sessionStorage.getItem('sarathi_user');
+    if (!user) window.location.href = 'index.html';
+    else document.getElementById('username-display').textContent = user;
+
+    function logout() {
+      sessionStorage.removeItem('sarathi_user');
+    }
+  </script>
+</body>
+</html>
