@@ -17,7 +17,7 @@ import time
 from app.llm_client import LLMClient
 from app.models import BrowserSkill, RunResult, Site, SkillRun
 from app.skill_registry import save_skill, bump_repair, log_run
-import app.webcmd_client as browser
+import app.webcmd_bridge as browser
 
 _llm = LLMClient()
 
@@ -110,7 +110,7 @@ async def repair(
             )
 
     # Get the current page state at the point of failure
-    page_state = await browser.get_page_state(session_id)
+    page_state = await browser.get_page_snapshot(session_id)
 
     # --- Phase 3: Ask LLM to find new element ---
     log(f"🤖 Asking LLM to find replacement for: {old_selector!r}...")
@@ -123,8 +123,8 @@ async def repair(
         step_intent=step_intent,
         url=page_state["url"],
         title=page_state["title"],
-        body_text=page_state["body_text"][:1000],
-        elements=str(page_state["elements"])[:1500],
+        body_text="", # no body_text for snapshot
+        elements=page_state["elements"][:3000],
     )
 
     llm_resp = _llm.complete(

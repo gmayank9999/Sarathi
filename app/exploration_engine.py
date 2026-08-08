@@ -16,7 +16,7 @@ from typing import Generator
 from app.llm_client import LLMClient
 from app.models import BrowserSkill, RunResult, Site, SkillRun
 from app.skill_registry import save_skill, log_run
-import app.webcmd_client as browser
+import app.webcmd_bridge as browser
 
 _llm = LLMClient()
 
@@ -25,17 +25,17 @@ MAX_STEPS = 12  # hard cap to prevent runaway token spend
 SENSITIVE_KEYWORDS = {"pay", "submit", "confirm", "delete", "send", "purchase", "checkout"}
 
 EXPLORE_SYSTEM = """You are a browser automation agent learning how to perform a capability on a website.
-You receive the current page state (URL, title, visible text, interactive elements) and your goal.
+You receive the current page state (URL, title, and the webcmd accessibility snapshot tree).
 Propose the SINGLE NEXT STEP to move toward achieving the capability.
 
 Allowed step actions (use ONLY these):
 - goto: {"action": "goto", "target": "<full_url>"}
-- type: {"action": "type", "selector": "<css_or_id>", "value": "<text>"}
-- click: {"action": "click", "selector": "<css_or_id_or_text_selector>"}
-- wait_for: {"action": "wait_for", "selector": "<css_or_id>"}
-- extract: {"action": "extract", "selector": "<css_or_id>", "as": "text", "result_key": "<key_name>"}
-- select: {"action": "select", "selector": "<css_or_id>", "value": "<option_value>"}
-- scroll_into_view: {"action": "scroll_into_view", "selector": "<css_or_id>"}
+- type: {"action": "type", "selector": "<ref_or_css>", "value": "<text>"}
+- click: {"action": "click", "selector": "<ref_or_css>"}
+- wait_for: {"action": "wait_for", "selector": "<ref_or_css>"}
+- extract: {"action": "extract", "selector": "<ref_or_css>", "as": "text", "result_key": "<key_name>"}
+- select: {"action": "select", "selector": "<ref_or_css>", "value": "<option_value>"}
+- scroll_into_view: {"action": "scroll_into_view", "selector": "<ref_or_css>"}
 
 Use {{user.username}} and {{user.password}} placeholders instead of real credentials.
 Use {{base_url}} instead of hardcoding the domain.
@@ -44,9 +44,10 @@ When the capability is COMPLETE (data extracted or target action done), respond 
 {"done": true, "reason": "brief explanation"}
 
 Otherwise respond with a single step object like:
-{"action": "click", "selector": "#nav-attendance"}
+{"action": "click", "selector": "[ref=s4e]"}
 
-IMPORTANT: Prefer id selectors (#element-id) over class selectors when available. They are more stable."""
+IMPORTANT: The page elements are provided as a webcmd accessibility tree. When selecting an element, use its 'ref' attribute if available (e.g. `[ref=abc]`), otherwise fallback to standard CSS selectors.
+"""
 
 EXPLORE_USER_TEMPLATE = """GOAL: {capability}
 SITE BASE URL: {base_url}
@@ -54,8 +55,8 @@ SITE BASE URL: {base_url}
 CURRENT PAGE STATE:
 URL: {url}
 TITLE: {title}
-BODY TEXT (first 1000 chars): {body_text}
-INTERACTIVE ELEMENTS: {elements}
+ACCESSIBILITY TREE SNAPSHOT:
+{elements}
 
 STEPS TAKEN SO FAR: {steps_so_far}
 
@@ -94,7 +95,7 @@ async def explore(
     try:
         for step_num in range(1, MAX_STEPS + 1):
             # Get current page state
-            page_state = await browser.get_page_state(session_id)
+            page_state = await browser.get_page_snapshot(session_id)
 
             # Build prompt
             user_prompt = EXPLORE_USER_TEMPLATE.format(
@@ -102,8 +103,7 @@ async def explore(
                 base_url=site.base_url,
                 url=page_state["url"],
                 title=page_state["title"],
-                body_text=page_state["body_text"][:1000],
-                elements=str(page_state["elements"])[:1500],
+                elements=page_state["elements"][:3000],  # snapshot is compact
                 steps_so_far=str(steps_taken) if steps_taken else "(none yet)",
             )
 

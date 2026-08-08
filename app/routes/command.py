@@ -150,7 +150,7 @@ async def _command_stream(req: CommandRequest) -> AsyncGenerator[str, None]:
 
     # Check engine result
     if engine_task.exception():
-        yield sse("error", {"msg": str(engine_task.exception())})
+        yield sse("error", {"msg": repr(engine_task.exception())})
         return
 
     result: RunResult = result_holder[0] if result_holder else None

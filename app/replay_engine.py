@@ -11,7 +11,7 @@ import time
 
 from app.models import BrowserSkill, RunResult, Site, SkillRun
 from app.skill_registry import bump_success, bump_fail, log_run
-import app.webcmd_client as browser
+import app.webcmd_bridge as browser
 
 
 async def replay(

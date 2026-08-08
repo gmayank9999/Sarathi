@@ -14,7 +14,7 @@ from fastapi.responses import StreamingResponse
 from app.models import ConfirmRequest, RunResult
 from app.sensitive_gate import pop_pending_run
 from app.replay_engine import replay
-import app.webcmd_client as browser
+import app.webcmd_bridge as browser
 from app.skill_registry import log_run
 from app.models import SkillRun
 
